@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Здоровье">
-<title>Здоровье</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<meta name="apple-mobile-web-app-title" content="ayra">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>ayra</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
 <style>
 /* Дизайн-система: Premium Minimalism */
 :root{--bg:#fff;--soft:#f7f7f8;--card:#fff;--ink:#111;--mute:#777;--faint:#a0a0a0;--line:#eaeaea;--div:#f0f0f0;--acc:#222;--pill:#222;--pillink:#fff;--water:#cfcfd3;
@@ -101,9 +107,49 @@ main{position:relative;overflow-x:clip}
 section.peek{display:flex;flex-direction:column;gap:12px;position:absolute;top:24px;left:16px;right:16px;pointer-events:none}
 section.drag{will-change:transform}
 @media (min-width:900px){section.peek{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+
+/* ayra: бренд-палитра #000 #fff #777 #e5e5e5, шрифт Outfit */
+:root{--bg:#fff;--soft:#fff;--card:#fff;--ink:#000;--mute:#777;--faint:#777;--line:#e5e5e5;--div:#e5e5e5;--acc:#000;--pill:#000;--pillink:#fff;--water:#e5e5e5;--r-s:4px;--r-m:8px;--r-l:12px;--r-xl:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--soft:#000;--card:#000;--ink:#fff;--mute:#777;--faint:#777;--line:rgba(255,255,255,.18);--div:rgba(255,255,255,.18);--acc:#fff;--pill:#fff;--pillink:#000;--water:rgba(255,255,255,.2)}}
+:root[data-theme="dark"]{--bg:#000;--soft:#000;--card:#000;--ink:#fff;--mute:#777;--faint:#777;--line:rgba(255,255,255,.18);--div:rgba(255,255,255,.18);--acc:#fff;--pill:#fff;--pillink:#000;--water:rgba(255,255,255,.2)}
+body{font-family:Outfit,-apple-system,"Helvetica Neue",Arial,sans-serif}
+h1{font-weight:500;letter-spacing:-.02em}
+.big{font-weight:400;letter-spacing:-.04em}
+input::placeholder{opacity:.7}
+@media (hover:hover){.x:hover{color:var(--ink)}}
+.brand{max-width:960px;margin:0 auto;padding:20px 16px 8px}
+.brand svg{display:block;height:26px;width:auto;color:var(--ink)}
+
+/* ayra: растр из точек (по референсу), только чёрный/белый/серый */
+.hero,.brand{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.brand::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#fff,#000) 0 0/6px 6px,radial-gradient(65% 80% at 100% 6%,rgba(255,255,255,.85),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(255,255,255,.62),transparent 70%),radial-gradient(45% 55% at 0% 100%,rgba(255,255,255,.08),transparent 70%),#000;background-blend-mode:screen,normal,normal,normal,normal;filter:brightness(.58) contrast(28)}
+.hero{background:#000;color:#fff;--card:#000;--bg:#000;--soft:#000;--ink:#fff;--mute:#949494;--faint:#949494;--line:rgba(255,255,255,.22);--div:rgba(255,255,255,.2);--pill:#fff;--pillink:#000;--water:rgba(255,255,255,.28);border-color:#000}
+.brand{max-width:none;margin:0;padding:18px max(16px,calc((100% - 928px)/2));background:#000;color:#fff}
+.brand svg{color:#fff;height:28px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{border-color:rgba(255,255,255,.18)}}
+:root[data-theme="dark"] .hero{border-color:rgba(255,255,255,.18)}
+
+/* полировка тёмных карточек и поля выбора файла */
+.hero{--mute:#b5b5b5;--faint:#b5b5b5}
+.hero .sub{color:#e5e5e5}
+#bk .card>.sub:not(:last-child){margin:0 0 16px}
+input[type=file]{font:inherit;font-size:14px;color:var(--mute);margin-top:4px;max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:500;font-size:14px;padding:10px 16px;margin-right:12px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);cursor:pointer}
+
+/* читаемость текста на тёмных карточках */
+.hero::before,.brand::before{opacity:.5;-webkit-mask-image:radial-gradient(75% 85% at 100% 0%,#000 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.12) 75%);mask-image:radial-gradient(75% 85% at 100% 0%,#000 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.12) 75%)}
+.brand::before{opacity:.6;-webkit-mask-image:none;mask-image:none}
+.hero{--mute:#d6d6d6;--faint:#d6d6d6;font-weight:500;text-shadow:0 0 6px #000,0 0 14px #000}
+.hero .lbl,.hero .sub,.hero .stats .lbl{color:#d6d6d6;font-weight:400}
+.hero .big{font-weight:500}
+.hero .big small{color:#d6d6d6}
+.hero .stats b{font-weight:600}
+.hero .btn,.hero input{text-shadow:none}
+.hero .btn{font-weight:600}
 </style>
 </head>
 <body>
+<header class="brand"><svg role="img" aria-label="ayra" viewBox="0 6 317.8 110.2" fill="currentColor"><g><rect x="6" y="88" width="88" height="7"/><path stroke="currentColor" d="M13.5 88V50A36.5 36.5 0 0 1 86.5 50V88" fill="none" stroke-width="7"/><path stroke="currentColor" d="M30 88V50A20 20 0 0 1 70 50V88" fill="none" stroke-width="7"/><path stroke="currentColor" d="M41.5 88V52A8.5 8.5 0 0 1 58.5 52V88Z"/></g><path transform="translate(117.03 95.00) scale(0.09583)" d="M262 10Q197 10 144.5 -23.0Q92 -56 61.5 -112.5Q31 -169 31 -239Q31 -310 61.5 -366.5Q92 -423 144.5 -456.5Q197 -490 262 -490Q317 -490 359.5 -466.5Q402 -443 427.0 -402.0Q452 -361 452 -309V-171Q452 -119 427.5 -78.0Q403 -37 360.0 -13.5Q317 10 262 10ZM280 -94Q341 -94 378.5 -135.0Q416 -176 416 -240Q416 -283 399.0 -316.0Q382 -349 351.5 -367.5Q321 -386 280 -386Q240 -386 209.5 -367.5Q179 -349 161.5 -316.0Q144 -283 144 -240Q144 -197 161.5 -164.0Q179 -131 209.5 -112.5Q240 -94 280 -94ZM409 0V-129L428 -246L409 -362V-480H519V0Z M782 5 577 -480H698L838 -124H803L951 -480H1073L850 5ZM639 200 788 -107 850 5 761 200Z M1139 0V-480H1249V0ZM1249 -267 1211 -286Q1211 -377 1251.5 -433.5Q1292 -490 1374 -490Q1410 -490 1439.0 -477.0Q1468 -464 1493 -435L1421 -361Q1408 -375 1392.0 -381.0Q1376 -387 1355 -387Q1309 -387 1279.0 -358.0Q1249 -329 1249 -267Z M1775 10Q1710 10 1657.5 -23.0Q1605 -56 1574.5 -112.5Q1544 -169 1544 -239Q1544 -310 1574.5 -366.5Q1605 -423 1657.5 -456.5Q1710 -490 1775 -490Q1830 -490 1872.5 -466.5Q1915 -443 1940.0 -402.0Q1965 -361 1965 -309V-171Q1965 -119 1940.5 -78.0Q1916 -37 1873.0 -13.5Q1830 10 1775 10ZM1793 -94Q1854 -94 1891.5 -135.0Q1929 -176 1929 -240Q1929 -283 1912.0 -316.0Q1895 -349 1864.5 -367.5Q1834 -386 1793 -386Q1753 -386 1722.5 -367.5Q1692 -349 1674.5 -316.0Q1657 -283 1657 -240Q1657 -197 1674.5 -164.0Q1692 -131 1722.5 -112.5Q1753 -94 1793 -94ZM1922 0V-129L1941 -246L1922 -362V-480H2032V0Z"/></svg></header>
 <nav><div>
   <button class="on" data-t="water">Вода</button>
   <button data-t="weight">Вес</button>
@@ -697,18 +743,22 @@ function renderRep(){
   document.addEventListener('touchend', end, {passive: true});
   document.addEventListener('touchcancel', end, {passive: true});
 })();
+/* офлайн-режим */
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
 /* копия данных */
 $('bkSave').onclick = async function(){
   var m = $('bkMsg');
   try {
     var dl = (typeof claude !== 'undefined' && claude.use) ? await claude.use('downloads') : null;
     if (!dl){
-      var fn = 'zdorovye-' + key() + '.json', txt = JSON.stringify(S), file = new File([txt], fn, {type: 'application/json'});
+      var fn = 'ayra-' + key() + '.json', txt = JSON.stringify(S), file = new File([txt], fn, {type: 'application/json'});
       if (navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file]}); m.textContent = 'Выберите «Сохранить в Файлы».'; return; }
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'application/json'})); a.download = fn; document.body.appendChild(a); a.click(); a.remove();
       m.textContent = 'Копия скачана. Найдите её в «Загрузках» в приложении «Файлы».'; return;
     }
-    var r = await dl.save({filename: 'zdorovye-' + key() + '.json', data: JSON.stringify(S)});
+    var r = await dl.save({filename: 'ayra-' + key() + '.json', data: JSON.stringify(S)});
     m.textContent = r.status === 'saved' ? 'Копия сохранена.' : 'Готово.';
   } catch (e){ m.textContent = e && (e.code === 'declined' || e.name === 'AbortError') ? 'Сохранение отменено.' : 'Не удалось сохранить копию.'; }
 };
